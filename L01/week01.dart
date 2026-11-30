@@ -1,6 +1,6 @@
 // ============================================================
 // L01 — Dart พื้นฐาน (ITE-439 สัปดาห์ที่ 1)
-// ชื่อ-สกุล: ______________________  รหัสนักศึกษา: ____________
+// ชื่อ-สกุล: พันธ์ธวัช ชัยศรี  รหัสนักศึกษา: 2413111044
 // ============================================================
 //
 // วิธีทำ
@@ -44,8 +44,8 @@ void main() {
 // ใบ้: ตัวเลขทศนิยมใช้ double, ตัดทศนิยมใช้ .toStringAsFixed(2)
 // ------------------------------------------------------------
 String bmi(double weight, double height) {
-  // TODO: เขียนโค้ดตรงนี้
-  return '';
+  double bmi = weight / (height * height);
+  return bmi.toStringAsFixed(2);
 }
 
 // ------------------------------------------------------------
@@ -60,17 +60,21 @@ String bmi(double weight, double height) {
 // ------------------------------------------------------------
 String average(List<int> numbers) {
   // TODO
-  return '';
+  double sum = numbers.reduce((a,b) => a+b).toDouble();
+  double avg = sum / numbers.length;
+  return avg.toStringAsFixed(2);
 }
 
 int highest(List<int> numbers) {
   // TODO
-  return 0;
+  final hight = numbers.reduce((a, b) => a > b ? a : b); 
+  return hight;
 }
 
 int lowest(List<int> numbers) {
   // TODO
-  return 0;
+  final low = numbers.reduce((a, b) => a < b ? a : b); 
+  return low; 
 }
 
 // ------------------------------------------------------------
@@ -92,7 +96,8 @@ const List<Map<String, dynamic>> students = [
 
 List<String> topStudentNames(List<Map<String, dynamic>> list) {
   // TODO
-  return [];
+  final topStudent = students.where((ts) => (ts['score'] as int) >= 80).map((ts) => ts['name'] as String).toList();
+  return topStudent;
 }
 
 // ------------------------------------------------------------
